@@ -1,0 +1,38 @@
+
+:root {
+    /* 결과별 색: 글자색(--result-N) / 연한 배경색(--result-N-bg) */
+    --result-1: rgb(0, 173, 61);
+    --result-1-bg: rgb(227, 246, 233);
+    --result-2: rgb(255, 76, 76);
+    --result-2-bg: rgb(255, 230, 230);
+    --result-3: rgb(51, 51, 51);
+    --result-3-bg: rgb(236, 236, 236);
+    --result-4: rgb(23, 88, 200);
+    --result-4-bg: rgb(227, 236, 251);
+}
+
+@font-face {
+    font-family: 'GeuriunXGukhanbakSingoyangI';
+    src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161334@x-6/x/GriunXHangeul_Gowoon-Rg.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+body * {
+    font-family: 'GeuriunXGukhanbakSingoyangI', cursive;
+}
+html,
+body {
+    margin: 0;
+    width: 100%
+}
+
+#root {
+    background-color: white;
+    max-width: 600px;
+    margin: auto;
+    min-height: 100vh;
+    height: 100%;
+    box-shadow: rgba(100, 100, 100, 0.2) 0px 0px 29px 0px;
+    padding: 20px;
+}

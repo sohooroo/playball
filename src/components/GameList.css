@@ -1,0 +1,16 @@
+.GameList .menu-bar{
+    display: flex;
+    margin: 20px 0;
+    gap: 10px;
+}
+.GameList .menu-bar select{
+    cursor: pointer;
+    border: none;
+    background-color: #eee;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 18px;
+}
+.GameList .menu-bar button{
+    flex: 1;
+}

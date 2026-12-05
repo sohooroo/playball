@@ -1,0 +1,60 @@
+.GameItem {
+    display: flex;
+    /* align-items: center; */
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.img-section {
+    width: 120px;
+    min-width: 120px;
+    flex-shrink: 0;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.button-section {
+    height: 50px;
+}
+
+.img-section img {
+    width: 50%;
+}
+
+.img-section.bg-1 {
+    background-color: var(--result-1-bg);
+}
+
+.img-section.bg-2 {
+    background-color: var(--result-2-bg);
+}
+
+.img-section.bg-3 {
+    background-color: var(--result-3-bg);
+}
+
+.img-section.bg-4 {
+    background-color: var(--result-4-bg);
+}
+
+/* 비시즌 이미지는 가로형이라 조금 더 넓게 */
+.img-section.bg-4 img {
+    width: 75%;
+}
+.info-section{
+    flex: 1;
+    cursor: pointer;
+}
+.info-section .content{
+    font-size: 16px;
+}
+.info-section .created-date{
+    font-size: 22px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}

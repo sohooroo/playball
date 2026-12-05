@@ -1,0 +1,62 @@
+.Viewer>section {
+    text-align: center;
+    margin-bottom: 50px;
+
+}
+
+.Viewer>section h4 {
+    font-size: 22px;
+    padding: 10px 0
+}
+
+.result-img-wrapper {
+    width: 250px;
+    height: 250px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 10px;
+    font-size: 25px;
+}
+
+.result-img-wrapper img {
+    width: 60%;
+}
+
+.result-img-wrapper.img-1 {
+    background-color: var(--result-1-bg);
+    color: var(--result-1);
+}
+
+.result-img-wrapper.img-2 {
+    background-color: var(--result-2-bg);
+    color: var(--result-2);
+}
+
+.result-img-wrapper.img-3 {
+    background-color: var(--result-3-bg);
+    color: var(--result-3);
+}
+
+.result-img-wrapper.img-4 {
+    background-color: var(--result-4-bg);
+    color: var(--result-4);
+}
+
+/* 비시즌 이미지는 가로형이라 조금 더 넓게 */
+.result-img-wrapper.img-4 img {
+    width: 85%;
+}
+
+.content-wrapper {
+    background-color: #fafafa;
+    padding: 20px;
+    font-size: 20px;
+    min-height: 100px;
+    text-align: left;
+    border-radius: 10px;
+
+}
