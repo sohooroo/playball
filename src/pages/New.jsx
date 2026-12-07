@@ -4,11 +4,14 @@ import Button from '../components/Button'
 import Editor from '../components/Editor'
 import { useNavigate } from 'react-router-dom'
 import { GameDispatchContext } from '../App'
+import useTitle from '../hooks/useTitle'
 
 const New = () => {
 
     const nav = useNavigate()
     const {onCreate} = useContext(GameDispatchContext)
+
+    useTitle('새 기록 쓰기')
 
     const onSubmit=(input)=>{
         onCreate(

@@ -5,6 +5,7 @@ import Button from '../components/Button'
 import Editor from '../components/Editor'
 import { GameDispatchContext} from '../App'
 import useGame from '../hooks/useGame'
+import useTitle from '../hooks/useTitle'
 
 const Edit = () => {
 
@@ -13,6 +14,8 @@ const Edit = () => {
     const nav = useNavigate()
 
     const curGameItem = useGame(id)
+
+    useTitle(`${id}번 기록 수정하기`)
     
     const onClickDelete=()=>{
         if(window.confirm('기록을 정말 삭제할까요?')){
@@ -24,8 +27,8 @@ const Edit = () => {
     const onSubmit=(input)=>{
         if(window.confirm('기록을 정말 수정할까요?')){
             onUpdate(
-                id,
-                input.createdDate,
+                Number(id),
+                input.createdDate.getTime(),
                 input.resultId,
                 input.content
             )

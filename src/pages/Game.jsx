@@ -5,12 +5,15 @@ import Button from '../components/Button'
 import Viewer from '../components/Viewer'
 import useGame from '../hooks/useGame'
 import {getStringDate} from '../util/getStringDate'
+import useTitle from '../hooks/useTitle'
 
 
 const Game = () => {
     const {id} = useParams()
     const nav = useNavigate()
     const curGameItem = useGame(id)
+
+    useTitle(`${id}번 기록 상세 보기`)
 
     if(!curGameItem){
         return <div>불러오는 중....</div>

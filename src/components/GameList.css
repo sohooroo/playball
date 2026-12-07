@@ -6,11 +6,21 @@
 .GameList .menu-bar select{
     cursor: pointer;
     border: none;
-    background-color: #eee;
+    background-color: var(--sub-bg);
     padding: 10px 20px;
     border-radius: 5px;
     font-size: 18px;
 }
 .GameList .menu-bar button{
     flex: 1;
+}
+.GameList .search{
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--sub-bg);
+    padding: 10px 20px;
+    font-size: 18px;
 }

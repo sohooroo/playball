@@ -52,7 +52,7 @@
 }
 
 .content-wrapper {
-    background-color: #fafafa;
+    background-color: var(--soft-bg);
     padding: 20px;
     font-size: 20px;
     min-height: 100px;

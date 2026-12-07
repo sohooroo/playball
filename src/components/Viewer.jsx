@@ -17,9 +17,6 @@ const Viewer = ({ resultId, content }) => {
                 <div className={`result-img-wrapper img-${resultId}`}>
 
                     <img src={getResultImage(resultId)} alt={resultItem.resultName} />
-                <div>
-                    {resultItem.resultName}
-                </div>
                 </div>
             </section>
             <section className="content-section">

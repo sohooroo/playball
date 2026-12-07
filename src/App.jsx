@@ -1,18 +1,18 @@
 
 import './App.css'
-import { Routes, Route} from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
 import Game from './pages/Game'
 import Edit from './pages/Edit'
 import Home from './pages/Home'
 import New from './pages/New'
 import Notfound from './pages/Notfound'
-import Header from './components/Header'
-import Button from './components/Button'
+import ThemeToggle from './components/ThemeToggle'
 import { createContext, useEffect, useReducer, useRef, useState } from 'react'
 
 // GameStateContext -> 경기 기록 상태를 저장
 export const GameStateContext=createContext()
 export const GameDispatchContext=createContext()
+export const ThemeContext=createContext()
 
 
 const mockData = [
@@ -24,9 +24,9 @@ const mockData = [
   },
   {
     id:2,
-    createdDate:new Date("2026-12-01").getTime(),
+    createdDate:new Date("2026-12-02").getTime(),
     resultId:4,
-    content:'골든글러브 시상식 보고 정리'
+    content:'마르디 메크르디 프로야구대상 김도영 대상!'
   },
   {
     id:3,
@@ -36,42 +36,93 @@ const mockData = [
   },
   {
     id:4,
-    createdDate:new Date("2026-11-05").getTime(),
-    resultId:3,
-    content:'연장 12회 끝에 무승부'
+    createdDate:new Date("2026-12-07").getTime(),
+    resultId:4,
+    content:'일구상 시상식'
   }
 ]
 
+const STORAGE_KEY = 'playball-game-2'
+
 const reducer = (state, action)=>{
+  let nextState;
   switch (action.type){
     case "INIT":
       return action.data
     case "CREATE":
-      return [action.data, ...state]
+      nextState = [action.data, ...state]
+      break;
     case "UPDATE":
-      return state.map((item)=>
-        String(item.id)==String(action.data.id)?
+      nextState = state.map((item)=>
+        String(item.id)===String(action.data.id)?
         action.data : item
       )
+      break;
     case "DELETE":
-      return state.filter(
+      nextState = state.filter(
         (item)=>String(item.id)!==String(action.id)
       )
+      break;
     default: return state
   }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState))
+  return nextState
 }
 
 function App() {
-  const [data, dispatch] = useReducer(reducer, mockData)
-  const idRef = useRef(5)
+  const [theme, setTheme] = useState(()=>{
+    return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'
+  })
+
+  const [data, dispatch] = useReducer(reducer, [])
+  const idRef = useRef(1)
 
   const [isDataLoaded, setIsDataLoaded]=useState(false)
 
   useEffect(()=>{
-    dispatch({
-      type:"INIT",
-      data:mockData
+    document.documentElement.classList.toggle('dark', theme==='dark')
+    localStorage.setItem('theme', theme)
+  },[theme])
+
+  const toggleTheme =()=>{
+    setTheme(theme === 'dark' ? 'light' : 'dark')
+  }
+
+  useEffect(()=>{
+    const storedData = localStorage.getItem(STORAGE_KEY)
+
+    // 처음 실행(저장된 값 없음): mockData를 기본 데이터로 저장
+    if (storedData === null) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(mockData))
+      idRef.current = mockData.length + 1
+      dispatch({ type:"INIT", data:mockData })
+      setIsDataLoaded(true)
+      return
+    }
+
+    let parsedData
+    try {
+      parsedData = JSON.parse(storedData)
+    } catch {
+      parsedData = null
+    }
+
+    // 값이 깨져 있거나 배열이 아니면 빈 배열로 초기화
+    if (!Array.isArray(parsedData)) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([]))
+      setIsDataLoaded(true)
+      return
+    }
+
+    let maxId = 0
+    parsedData.forEach((item)=>{
+      if (Number(item.id) > maxId) {
+        maxId = Number(item.id)
+      }
     })
+    idRef.current = maxId + 1
+
+    dispatch({ type:"INIT", data:parsedData })
     setIsDataLoaded(true)
   },[])
 
@@ -111,17 +162,20 @@ function App() {
   }
 
   return (
-    <GameStateContext.Provider value={data}>
-      <GameDispatchContext.Provider value={{onCreate, onUpdate, onDelete}}>
-        <Routes>
-          <Route path='/' element={<Home/>}/>
-          <Route path='/new' element={<New/>}/>
-          <Route path='/edit/:id' element={<Edit/>}/>
-          <Route path='/game/:id' element={<Game/>}/>
-          <Route path='*' element={<Notfound/>}/>
-        </Routes>
-      </GameDispatchContext.Provider>
-    </GameStateContext.Provider>
+    <ThemeContext.Provider value={{theme, toggleTheme}}>
+      <ThemeToggle/>
+      <GameStateContext.Provider value={data}>
+        <GameDispatchContext.Provider value={{onCreate, onUpdate, onDelete}}>
+          <Routes>
+            <Route path='/' element={<Home/>}/>
+            <Route path='/new' element={<New/>}/>
+            <Route path='/edit/:id' element={<Edit/>}/>
+            <Route path='/game/:id' element={<Game/>}/>
+            <Route path='*' element={<Notfound/>}/>
+          </Routes>
+        </GameDispatchContext.Provider>
+      </GameStateContext.Provider>
+    </ThemeContext.Provider>
   )
 }
 

@@ -3,11 +3,14 @@ import Header from '../components/Header'
 import Button from '../components/Button'
 import GameList from '../components/GameList'
 import { GameStateContext } from '../App'
+import useTitle from '../hooks/useTitle'
 
 const Home = () => {
 
     const [pivotDate, setPivotDate]=useState(new Date())
     const data = useContext(GameStateContext)
+
+    useTitle('야구 기록장')
 
     const onIncreamentMonth=()=>{
         setPivotDate(
@@ -31,9 +34,10 @@ const Home = () => {
             pivotDate.getMonth()+1,
             0,23,59,59
         )
-        return data.filter(
-            (item)=>beginTime <= item.createdDate && item.createdDate <= endTime
-        )
+        return data.filter((item)=>{
+            const time = new Date(item.createdDate).getTime()
+            return beginTime.getTime() <= time && time <= endTime.getTime()
+        })
     }
 
     const monthlyData = getMonthlyData(pivotDate, data)

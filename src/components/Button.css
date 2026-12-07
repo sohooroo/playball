@@ -1,5 +1,5 @@
 .Button {
-    background-color: rgb(236, 236,236);
+    background-color: var(--sub-bg);
     cursor: pointer;
     border: none;
     padding:10px 20px;
